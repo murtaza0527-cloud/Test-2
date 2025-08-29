@@ -1,0 +1,57 @@
+local p=game.Players.LocalPlayer
+local c=p.Character or p.CharacterAdded:Wait()
+local tS=game:GetService("TweenService")
+local oG=p:WaitForChild("PlayerGui"):FindFirstChild("MyHub")
+if oG then oG:Destroy() end
+local sG=Instance.new("ScreenGui")
+sG.Name="MyHub"
+sG.Parent=p:WaitForChild("PlayerGui")
+local f=Instance.new("Frame")
+f.Size=UDim2.new(0,250,0,180)
+f.Position=UDim2.new(0.5,-125,0.5,-90)
+f.BackgroundColor3=Color3.fromRGB(50,50,50)
+f.Active=true
+f.Draggable=true
+f.Parent=sG
+local t=Instance.new("TextLabel")
+t.Size=UDim2.new(1,0,0,30)
+t.BackgroundTransparency=1
+t.Text="My Hub"
+t.TextColor3=Color3.fromRGB(255,255,255)
+t.Font=Enum.Font.SourceSansBold
+t.TextSize=24
+t.Parent=f
+local s=Instance.new("TextLabel")
+s.Size=UDim2.new(1,0,0,20)
+s.Position=UDim2.new(0,0,0,35)
+s.BackgroundTransparency=1
+s.Text="Brainrot not picked"
+s.TextColor3=Color3.fromRGB(200,200,200)
+s.Font=Enum.Font.SourceSans
+s.TextSize=18
+s.Parent=f
+local b1=Instance.new("TextButton")
+b1.Size=UDim2.new(0.8,0,0,40)
+b1.Position=UDim2.new(0.1,0,0.4,-20)
+b1.BackgroundColor3=Color3.fromRGB(100,100,255)
+b1.Text="Pick Brainrot"
+b1.TextColor3=Color3.fromRGB(255,255,255)
+b1.Font=Enum.Font.SourceSans
+b1.TextSize=20
+b1.Parent=f
+local b2=Instance.new("TextButton")
+b2.Size=UDim2.new(0.8,0,0,40)
+b2.Position=UDim2.new(0.1,0,0.7,-20)
+b2.BackgroundColor3=Color3.fromRGB(100,255,100)
+b2.Text="Teleport to Base"
+b2.TextColor3=Color3.fromRGB(255,255,255)
+b2.Font=Enum.Font.SourceSans
+b2.TextSize=20
+b2.Parent=f
+local bp=false
+local fPos=Vector3.new(50,5,50)
+local basePos=Vector3.new(0,5,0)
+local function mFWR(char)local h=char:FindFirstChildOfClass("Humanoid")local r=char:FindFirstChild("HumanoidRootPart")if h and r and h:GetState()==Enum.HumanoidStateType.FallingDown then r.CFrame=r.CFrame+r.CFrame.LookVector*2 end end
+local function tTF(char)local r=char:FindFirstChild("HumanoidRootPart")if not r then return end local p=Instance.new("Part")p.Size=Vector3.new(0.2,0.2,0.2)p.Shape=Enum.PartType.Ball p.Material=Enum.Material.Neon p.BrickColor=BrickColor.new("Bright yellow") p.CanCollide=false p.Anchored=true p.Position=r.Position p.Parent=workspace for i=1,50 do p.Position=r.Position:Lerp(fPos,i/50) wait(0.02) end p:Destroy() print("[+] Taser shot to Fuse Machine (local test)") end
+b1.MouseButton1Click:Connect(function()bp=true s.Text="Brainrot picked!" print("[+] Brainrot picked (local test)") tTF(c) c:MoveTo(fPos) print("[+] Teleported to Fuse Machine (local test)") local h=c:FindFirstChildOfClass("Humanoid") if h then h:ChangeState(Enum.HumanoidStateType.FallingDown) spawn(function() while h and h:GetState()==Enum.HumanoidStateType.FallingDown do mFWR(c) wait(0.1) end end) end end)
+b2.MouseButton1Click:Connect(function()local r=c:FindFirstChild("HumanoidRootPart") if not r then return end local ti=TweenInfo.new(1.5,Enum.EasingStyle.Quad,Enum.EasingDirection.Out) local goal={CFrame=CFrame.new(basePos)} local tw=TweenService:Create(r,ti,goal) tw:Play() print("[+] Tweening to Base (local test)") end)
